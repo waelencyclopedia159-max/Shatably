@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-sand-50 font-sans text-ink antialiased; line-height: 1.75; }
+  ::selection { background: #E3C98F; color: #1E1D1B; }
+  :focus-visible { outline: 3px solid #B8893A; outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer components {
+  /* Subtle tile grid, a nod to ceramic and porcelain flooring */
+  .tile-pattern {
+    background-color: #F5EEE1;
+    background-image:
+      linear-gradient(#EADFC8 1px, transparent 1px),
+      linear-gradient(90deg, #EADFC8 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+@layer utilities {
+  .rise { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+}
